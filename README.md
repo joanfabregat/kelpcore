@@ -1,5 +1,8 @@
 # KelpCore
 
+> [!IMPORTANT]
+> **This repository is archived.** KelpCore was merged into [KelpMux](https://github.com/joanfabregat/kelpmux) on 2026-11-25 with its full history (joanfabregat/kelpmux#136, [ADR 0004](https://github.com/joanfabregat/kelpmux/blob/main/docs/adr/0004-kelpcore-merged-into-kelpmux.md)). The server, protocol, client core and browser layer now live there in `crates/server`, `crates/protocol`, `crates/client` and `web-core/`. Open issues and pull requests there.
+
 KelpCore holds the server of the Kelp project and every component its applications share: the persistent, user-owned terminal server (KelpServer), the wire protocol, the Rust/WASM client core and the browser terminal layer. KelpMux and KelpHub each pin one KelpCore revision and keep only their own application (layout, navigation, product features); the decision and its boundary rule are in [ADR 0003](docs/adr/0003-kelpcore-shared-repository.md).
 
 KelpServer owns PTYs, process lifecycle, authoritative terminal emulation (Alacritty's engine), scrollback, search, per-pane leases and sizes, closed-session records, recovery metadata and agent activity discovery. Clients own all presentation and UI state. Detaching or losing a client leaves shells and agents running. Recovery metadata cannot preserve live processes across a server crash or reboot.
